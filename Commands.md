@@ -41,3 +41,4 @@
    - `ban <player>`: Ban a player from the game.
    - `mute <player>`: Mute a player's chat.
    - `set <option> <value>`: Set various game options or configurations.
+   - `jail <player> <days>`: place player in jail for set amount of time.

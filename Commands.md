@@ -27,8 +27,6 @@
    - `attack <player>`: Initiate combat with a player (Only if PVP Enabled in area)
       - NOTE: attack has several forms based on weapons and magic as well
 
-
-
 5. **Game Information:**
    - `score`: Display information about your character, such as health, level, etc.
    - `help`: Display a list of available commands or get help on a specific command.

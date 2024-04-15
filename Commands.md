@@ -24,6 +24,10 @@
 4. **Interaction with NPCs:**
    - `talk to <NPC>`: Initiate conversation with a non-player character.
    - `attack <NPC>`: Initiate combat with an NPC.
+   - `attack <player>`: Initiate combat with a player (Only if PVP Enabled in area)
+      - NOTE: attack has several forms based on weapons and magic as well
+
+
 
 5. **Game Information:**
    - `score`: Display information about your character, such as health, level, etc.

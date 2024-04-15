@@ -42,3 +42,35 @@
    - `mute <player>`: Mute a player's chat.
    - `set <option> <value>`: Set various game options or configurations.
    - `jail <player> <days>`: place player in jail for set amount of time.
+
+7. **Utility Commands:**
+   - `alias <alias> <command>`: Create a custom alias for a command.
+   - `unalias <alias>`: Remove a previously defined alias.
+   - `recall`: Return to a predefined recall point or safe area.
+   - `scan`: Scan the surrounding area for hidden or camouflaged objects or players.
+   - `info <object>`: Retrieve additional information about a specific object in the game world.
+
+8. **Roleplay Commands:**
+   - `pose <description>`: Describe your character's actions in a roleplay context.
+   - `rp <message>`: Send an in-character message to other players in the same room.
+   - `whisper IC <player> <message>`: Send an in-character whisper to another player.
+
+9. **Social Commands:**
+   - `hug <player>`: Send a virtual hug to another player.
+   - `kiss <player>`: Send a virtual kiss to another player.
+   - `wave`: Wave to other players in the same room.
+   - `dance`: Start dancing, visible to other players nearby.
+
+10. **Exploration Commands:**
+   - `explore`: Trigger a random event or encounter while exploring.
+   - `dig`: Dig for hidden treasures or items in specific locations.
+   - `survey`: Gather information about the surrounding area, such as terrain or nearby landmarks.
+
+11. **Custom Commands:**
+   - `custom <command>`: Execute a custom command defined by the game's administrators or developers.
+   - `macro <name> <commands>`: Create a custom macro to execute a sequence of commands with a single input.
+
+12. **Debugging/Development Commands (for administrators):**
+   - `debug <option>`: Enable debugging mode or display debug information.
+   - `spawn <NPC>`: Manually spawn an NPC in the game world for testing purposes.
+   - `teleport <player> <location>`: Teleport a player to a specific location for testing or debugging.

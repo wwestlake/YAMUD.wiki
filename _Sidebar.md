@@ -1,17 +1,17 @@
 - [Home](Home)
 - Notes
     <details>
-    <summary>Commands</summary>
-    - [Commands](Commands)
-    <summary>Potions</summary>
+       - [Commands](Commands)
+       <summary>Commands</summary>
     <details>
-    - [Potions](Potions)
+       - [Potions](Potions)
+       <summary>Potions</summary>
     <details>
-    <summary>Spells</summary>
-    - [Spells](Spells)
-    <summary>Tools</summary>
+       - [Spells](Spells)
+       <summary>Spells</summary>
     <details>
-    - [Tools](Tools)
+       - [Tools](Tools)
+       <summary>Tools</summary>
     <details>
-    <summary>Weapons</summary>
-    - [Weapons](Weapons)
+       - [Weapons](Weapons)
+       <summary>Weapons</summary>

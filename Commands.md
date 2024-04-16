@@ -1,3 +1,5 @@
+### Common Gameplay Commands
+
 1. **Movement Commands:**
    - `north`, `south`, `east`, `west`, `up`, `down`: Move in the specified direction.
    - `go <direction>`: Go in the specified direction.

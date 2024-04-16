@@ -1,0 +1,7 @@
+- [Home](Home)
+- Notes
+    - [Commands](Commands)
+    - [Potions](Potions)
+    - [Spells](Spells)
+    - [Tools](Tools)
+    - [Weapons](Weapons)

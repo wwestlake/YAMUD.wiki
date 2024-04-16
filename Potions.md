@@ -1,3 +1,4 @@
+### Common Gameplay Potions
 1. **Healing Potions:**
    - *Health Potion*: Restores a portion of the drinker's health.
    - *Greater Healing Potion*: Restores a larger amount of health than a standard health potion.

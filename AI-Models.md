@@ -1,8 +1,7 @@
 # AI Models Available from Kagle
-- [Kagle Pretrained AI Models](https://www.kaggle.com/models)
+- [Kagle Pretrained AI Models](https://www.kaggle.com/models){:target="_blank"}
 
 
 
 
 
-<script src='https://cdn.jsdelivr.net/gh/eddymens/markdown-external-link-script@v2.0.0/main.min.js'></script>

@@ -1,2 +1,2 @@
 # AI Models Available from Kagle
-- [https://www.kaggle.com/models](Pretrained AI Models (Kagle))
+- [Kagle Pretrained AI Models](https://www.kaggle.com/models)

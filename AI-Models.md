@@ -1,5 +1,5 @@
 # AI Models Available from Kagle
-- [Kagle Pretrained AI Models](https://www.kaggle.com/models){:target="_blank"}
+- [Kagle Pretrained AI Models](https://www.kaggle.com/models)
 
 ## Integrating Gemma AI into YAMUD
 

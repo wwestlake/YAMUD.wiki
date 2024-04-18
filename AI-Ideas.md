@@ -22,6 +22,7 @@ for conversation_id, utterances in conversations.items():
         training_examples.append((input_sequence, target_sequence))
 
 # Preprocess and save training data...
+```
 
 In the above Python code:
 

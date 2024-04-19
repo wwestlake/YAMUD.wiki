@@ -10,6 +10,6 @@
 - [Weapons](Weapons)
 - [AI Models](AI-Models)
 - [Game Engine](Game-Engine)
-- [Game State](Managing-Game-State)
+- [Game State](Game-State)
 </details>
 

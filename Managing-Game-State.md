@@ -58,7 +58,7 @@ Here are approaches to manage changes to the game state in .NET:
 
    **Example (C#):**
 
-   ```csharp
+```csharp
 namespace LagDaemon.YAMUD.Model.Characters;
 public class Character
 {
@@ -99,6 +99,7 @@ public class RoomAddress
     public int Level { get; set; }
 }
 ```
+
 2. **Databases:**
 
    - For larger or persistent game worlds.

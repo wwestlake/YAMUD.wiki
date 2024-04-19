@@ -59,22 +59,45 @@ Here are approaches to manage changes to the game state in .NET:
    **Example (C#):**
 
    ```csharp
-   public class Player
-   {
-       public string Name { get; set; }
-       public int Health { get; set; }
-       public List<Item> Inventory { get; set; }
-       public Location CurrentLocation { get; set; }
-   }
-
-   public class Location
-   {
-       public string Description { get; set; }
-       public Dictionary<string, Location> Exits { get; set; }
-       public List<Item> Items { get; set; }
-       public List<NPC> Npcs { get; set; }
-   }
-   ```
+namespace LagDaemon.YAMUD.Model.Characters;
+public class Character
+{
+    public Guid Id { get; set; }
+    public string Name { get; set; }
+    public string Description { get; set; }
+    public int Level { get; set; }
+    public int ExperiencePoints { get; set; }
+    public int HealthPoints { get; set; }
+    public int MaxHealthPoints { get; set; }
+    public int ManaPoints { get; set; }
+    public int MaxManaPoints { get; set; }
+    public int Strength { get; set; }
+    public int Dexterity { get; set; }
+    public int Intelligence { get; set; }
+    public int Luck { get; set; }
+    public DateTime CreatedAt { get; set; }
+    public Guid OwnerId { get; set; }
+    public RoomAddress Location { get; set; }
+    public ICollection<Annotation> Annotations { get; set; } = new List<Annotation>();
+    public ICollection<Item> Items { get; set; }
+    public ICollection<Achievement> Achievements { get; set;}
+    public ICollection<Guid> CompletedQuests { get; set; }
+    public ICollection<Quest> ActiveQuests { get; set; }
+    public ICollection<CharacterQuestProgress> QuestProgress { get; set; } = new List<CharacterQuestProgress>();
+}
+﻿
+namespace LagDaemon.YAMUD.Model.Map;
+public class RoomAddress
+{
+    public RoomAddress()
+    {
+        Id = Guid.NewGuid();
+    }
+    public Guid Id { get; set; }
+    public int X { get; set; }
+    public int Y { get; set; }
+    public int Level { get; set; }
+}
 
 2. **Databases:**
 

@@ -1,22 +1,30 @@
-To achieve the desired behavior of driving rules engine from a higher-level abstraction and performing actions based on rule evaluation, you can organize your rules in a more modular and structured way. Here's an example of how you can refactor your rules using NRules:
+Got it! Here's the reworded version for your wiki page, including the code:
+
+---
+
+## Implementing NRules-Based Rules Engine
+
+### Overview
+
+The NRules-based rules engine is designed to facilitate the implementation and execution of rules within the application. It offers a structured approach to defining rules, evaluating conditions, and triggering actions based on specific criteria. This guide provides an overview of the key components and usage of the NRules engine.
+
+### Rule Definition
+
+Rules in the NRules engine are defined using the `IRule` interface. Each rule class implements this interface, specifying the conditions for rule execution and the actions to be taken when the conditions are met.
 
 ```csharp
-public interface IRule
-{
-    bool CanExecute(ActionContext context);
-    void Execute(ActionContext context);
-}
-
 public class OpenChestRule : IRule
 {
     public bool CanExecute(ActionContext context)
     {
+        // Define conditions for rule execution
         return context.Action == "Open Chest" && context.CharacterState.Inventory.Any(item => item.Name == "Silver Key");
     }
 
     public void Execute(ActionContext context)
     {
-        if (!context.WorldState.CurrentLocation.Chest?.IsOpen)
+        // Perform actions based on rule execution
+        if (!context.WorldState.CurrentLocation.Chest?.IsOpen ?? false)
         {
             context.WorldState.CurrentLocation.Chest.IsOpen = true;
             context.AddEvent(new ChestOpenedEvent(context.WorldState.CurrentLocation.Chest.Contents));
@@ -27,53 +35,22 @@ public class OpenChestRule : IRule
         }
     }
 }
-
-public class ActionContext
-{
-    public string Action { get; set; }
-    public CharacterState CharacterState { get; set; }
-    public WorldState WorldState { get; set; }
-    public List<IEvent> Events { get; } = new List<IEvent>();
-}
-
-public interface IEvent { }
-
-public class ChestOpenedEvent : IEvent
-{
-    public object Contents { get; }
-
-    public ChestOpenedEvent(object contents)
-    {
-        Contents = contents;
-    }
-}
-
-public class MessageEvent : IEvent
-{
-    public string Message { get; }
-
-    public MessageEvent(string message)
-    {
-        Message = message;
-    }
-}
 ```
 
-In this structure:
+### Action Context
 
-- `IRule` interface defines the contract for rules.
-- Each rule implements `IRule` and provides methods to check if it can execute (`CanExecute`) and to execute (`Execute`) the action.
-- `ActionContext` contains the necessary context for rule evaluation and action execution.
-- Events are raised based on rule execution results.
+The `ActionContext` class encapsulates the context required for rule evaluation and action execution. It includes information such as the action being performed, character state, world state, and events raised during rule execution.
 
-Now, you can instantiate your rules, evaluate them based on the action, and execute the appropriate actions based on rule evaluation. Here's a high-level example:
+### Rule Engine
+
+The `RuleEngine` class orchestrates the execution of rules based on the provided action context. It iterates over the collection of rules, evaluates each rule against the action context, and executes the appropriate rule if the conditions are met.
 
 ```csharp
 public class RuleEngine
 {
-    private readonly IEnumerable<IRule> _rules;
+    private readonly List<IRule> _rules;
 
-    public RuleEngine(IEnumerable<IRule> rules)
+    public RuleEngine(List<IRule> rules)
     {
         _rules = rules;
     }
@@ -85,12 +62,32 @@ public class RuleEngine
             if (rule.CanExecute(context))
             {
                 rule.Execute(context);
-                return; // Assuming only one rule can execute for a given action
+                break;
             }
         }
-        // No rule executed, handle accordingly
     }
 }
 ```
 
-In your application code, you can create an instance of `RuleEngine` with the appropriate rules and then call `ExecuteAction` method to perform actions based on rule evaluation.
+### Usage
+
+To use the NRules-based rules engine, developers can define custom rules by implementing the `IRule` interface and providing rule logic. These rules can then be instantiated and added to the `RuleEngine` for execution.
+
+```csharp
+// Create an instance of RuleEngine with the appropriate rules
+var ruleEngine = new RuleEngine(new List<IRule> { new OpenChestRule(), /* Add other rules here */ });
+
+// Create an ActionContext with the necessary context data
+var actionContext = new ActionContext { /* Populate action context properties */ };
+
+// Execute the action using the RuleEngine
+ruleEngine.ExecuteAction(actionContext);
+```
+
+### Conclusion
+
+The NRules-based rules engine offers a flexible and modular approach to implementing rules within the application. By following the guidelines outlined in this guide, developers can efficiently define, execute, and manage rules to enhance the functionality and logic of their applications.
+
+--- 
+
+Feel free to customize the content further to suit your wiki page requirements!

@@ -67,9 +67,47 @@ This page details the various spell categories and examples within your MUD's ma
     * **Minor Illusion:** Creates a harmless illusory image, sound, or smell to deceive or distract others.
     * **Invisibility (see Stealth):** Can also be categorized as an illusion spell.
 
-**Summoning Spells:**
+## Summoning Spells
 
-* **Elemental Beings:**
-    * **Summon Elemental:** Call forth an elemental creature (fire, water, earth, air) to aid the caster in battle. 
-* **Companions:**
-    * **Summon
+Summoning spells allow casters to call upon powerful allies or helpful creatures to assist them. Here's an expanded look at this category, exploring different types of summons and their potential uses:
+
+**Elemental Beings:**
+
+* **Summon Fire Elemental:** Conjure a fiery creature that deals fire damage to enemies and may set them ablaze.
+* **Summon Water Elemental:** Call forth a watery entity that can heal allies, blast enemies with water jets, or create difficult terrain.
+* **Summon Earth Elemental:** Manifest a creature of earth that can slam enemies with powerful attacks, create walls for cover, or manipulate the ground.
+* **Summon Air Elemental:**  Call upon a being of air that can launch ranged wind attacks, disrupt enemy spellcasting, or grant allies increased movement speed.
+
+**Celestial Creatures:**
+
+* **Summon Guardian Angel:**  A radiant being that protects the caster from harm and can smite foes with holy light.
+* **Summon Scout Imp:**  A mischievous imp that can scout ahead, gather information, and potentially cause minor distractions for enemies.
+* **Summon Healing Sprite:**  A tiny fairy that heals the wounds of allies.
+
+**Fey Creatures:**
+
+* **Summon Faerie Swarm:**  A whirling mass of mischievous fairies that harass and distract enemies.
+* **Summon Wisp:**  A flickering wisp that can light up dark areas, create illusions, or drain the life force of enemies.
+* **Summon Treant:**  A powerful, living tree that provides cover for allies and attacks enemies with its limbs.
+
+**Undead Minions:**
+
+* **Summon Skeleton Warrior:** Raise a skeletal warrior to fight alongside the caster.
+* **Summon Zombie Horde:**  Call forth a shambling mass of zombies to overwhelm enemies.
+* **Summon Spectral Archer:**  A spectral archer that fires ghostly arrows at enemies from afar.
+
+**Demons and Infernal Creatures:**
+
+* **Summon Imp:**  A small demon that can perform simple tasks, harass enemies, or act as a familiar.
+* **Summon Balrog:**  A massive, fiery demon that deals immense damage in close combat.
+* **Summon Shadowfiend:**  A shadowy creature that can teleport short distances, drain health from enemies, and inflict fear.
+
+**Other Considerations:**
+
+* **Summoning Difficulty:**  Balance the power of summoned creatures with the difficulty of summoning them. Powerful creatures may require expensive components, long casting times, or character sacrifices.
+* **Control of Summons:**  Determine how the caster controls summoned creatures. Do they act independently based on pre-programmed instructions, or require constant mental direction?
+* **Duration and Limits:**  Set a duration for how long summoned creatures last. Consider limitations like the caster's health or magical energy.
+* **Unique Summons:** Introduce rare or high-level spells that summon unique creatures with special abilities, adding variety and excitement to the summoning pool.
+
+
+By incorporating these ideas, you can create a rich and diverse summoning system in your MUD, allowing players to develop unique strategies based on the types of creatures they can call upon. 

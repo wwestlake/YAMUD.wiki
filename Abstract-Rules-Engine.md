@@ -23,18 +23,27 @@ public abstract class AbstractRulesEngine
 }
 ```
 
-**Explanation:**
+## Abstract Rules Engine for Games
 
-* This code defines three abstract classes:
-    * `GameContext`: This represents the current state of your game world. You'll need to define the specific properties and methods within this class to hold information like player location, inventory, etc.
-    * `PlayerAction`: This represents the action a player wants to perform. Define the properties and methods to specify the type of action (attack, move, use item, etc.) and any relevant details.
-    * `AbstractRulesEngine`: This is the core of the engine. It defines three abstract methods that concrete implementations (specific to your game) need to fulfill:
-        * `IsActionPossible`: This checks if the action is physically possible in the current game state (e.g., can a player reach a target location to attack?).
-        * `IsActionAllowed`: This checks if the action is allowed for the player given the context (e.g., does the player have enough resources to use an item?).
-        * `UpdateState`: This updates the game state and player state after a successful action. This might involve modifying player health, inventory, or the game world itself.
+An abstract rules engine is a software component designed to handle the logic and validation of actions within a game. It provides a framework for defining the core rules of your game in a flexible and reusable way.
 
-**Implementation:**
+### Core Functionality
 
-You'll need to create a concrete implementation of `AbstractRulesEngine` specific to your game's logic. This will involve defining the details of `GameContext`, `PlayerAction`, and implementing the three abstract methods with the specific rules of your game.
+The engine operates on three main principles:
 
-This approach allows for a flexible and modular rules engine that can be easily extended for different game mechanics. 
+1. **Game Context:** This represents the current state of the game world, including information like player location, inventory, resources, and world state. You'll define a specific class to encapsulate this data based on your game's needs.
+2. **Player Action:** This represents the action a player wishes to perform, such as attacking, moving, using an item, etc. You'll define a class to specify the type of action and any relevant details.
+3. **Rule Validation:** The engine implements core logic to validate player actions against the game state. This involves three key functions:
+    * **Is Action Possible?** This checks if the action can be physically performed in the current state (e.g., can a player reach a target to attack?).
+    * **Is Action Allowed?** This checks if the player has the permissions and resources to perform the action (e.g., enough mana to cast a spell).
+    * **Update State:** This updates the game and player state after a successful action. This might involve modifying health, inventory, or the game world itself.
+
+### Benefits
+
+* **Flexibility:** The abstract design allows for easy customization to different game mechanics. 
+* **Maintainability:** By separating game logic from core functionality, the code becomes easier to understand and modify.
+* **Reusability:** The engine can be potentially reused across different games with similar mechanics.
+
+### Implementation
+
+While this document outlines the core concept, a concrete implementation requires creating a class inheriting from `AbstractRulesEngine`. This class would define the specific details of `GameContext`, `PlayerAction`, and implement the validation functions based on your game's unique rules.

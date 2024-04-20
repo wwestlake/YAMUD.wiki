@@ -13,6 +13,12 @@ The NRules-based rules engine is designed to facilitate the implementation and e
 Rules in the NRules engine are defined using the `IRule` interface. Each rule class implements this interface, specifying the conditions for rule execution and the actions to be taken when the conditions are met.
 
 ```csharp
+public interface IRule
+{
+    bool CanExecute(ActionContext context);
+    void Execute(ActionContext context);
+}
+
 public class OpenChestRule : IRule
 {
     public bool CanExecute(ActionContext context)

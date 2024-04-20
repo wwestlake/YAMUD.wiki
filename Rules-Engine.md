@@ -1,58 +1,96 @@
-Here's an example of a set of actions triggered by the "Open Chest" command, incorporating NRules, updating the game state, and handling subsequent item interaction:
-
-**1. NRule for Opening Chest:** (Building upon the previous example)
+To achieve the desired behavior of driving rules engine from a higher-level abstraction and performing actions based on rule evaluation, you can organize your rules in a more modular and structured way. Here's an example of how you can refactor your rules using NRules:
 
 ```csharp
-public class OpenChestRule : Rule
+public interface IRule
 {
-    public OpenChestRule()
+    bool CanExecute(ActionContext context);
+    void Execute(ActionContext context);
+}
+
+public class OpenChestRule : IRule
+{
+    public bool CanExecute(ActionContext context)
     {
-        When()
-            .Match(() => context, c => c.Action == "Open Chest")
-            .Match(() => context.CharacterState.Inventory, inv => inv.Any(item => item.Name == "Silver Key"));
-        Then()
-            .Do(ctx =>
-            {
-                // Check if chest is already open (optional)
-                if (ctx.WorldState.CurrentLocation.Chest?.IsOpen == false)
-                {
-                    ctx.WorldState.CurrentLocation.Chest.IsOpen = true;
-                    ctx.AddEvent(new ChestOpenedEvent(ctx.WorldState.CurrentLocation.Chest.Contents));
-                }
-                else
-                {
-                    ctx.AddEvent(new MessageEvent("The chest is already open."));
-                }
-            });
+        return context.Action == "Open Chest" && context.CharacterState.Inventory.Any(item => item.Name == "Silver Key");
+    }
+
+    public void Execute(ActionContext context)
+    {
+        if (!context.WorldState.CurrentLocation.Chest?.IsOpen)
+        {
+            context.WorldState.CurrentLocation.Chest.IsOpen = true;
+            context.AddEvent(new ChestOpenedEvent(context.WorldState.CurrentLocation.Chest.Contents));
+        }
+        else
+        {
+            context.AddEvent(new MessageEvent("The chest is already open."));
+        }
+    }
+}
+
+public class ActionContext
+{
+    public string Action { get; set; }
+    public CharacterState CharacterState { get; set; }
+    public WorldState WorldState { get; set; }
+    public List<IEvent> Events { get; } = new List<IEvent>();
+}
+
+public interface IEvent { }
+
+public class ChestOpenedEvent : IEvent
+{
+    public object Contents { get; }
+
+    public ChestOpenedEvent(object contents)
+    {
+        Contents = contents;
+    }
+}
+
+public class MessageEvent : IEvent
+{
+    public string Message { get; }
+
+    public MessageEvent(string message)
+    {
+        Message = message;
     }
 }
 ```
 
-**Changes:**
+In this structure:
 
-- The `Then` clause now checks if the chest in the current location (`WorldState.CurrentLocation.Chest`) is open using an optional check (`if (ctx.WorldState.CurrentLocation.Chest?.IsOpen == false)`) to prevent redundant opening messages.
-- If the chest is closed, it sets the `IsOpen` property to `true` and creates a `ChestOpenedEvent` containing the chest's contents (`Contents`).
-- Otherwise, it creates a `MessageEvent` informing the player that the chest is already open.
+- `IRule` interface defines the contract for rules.
+- Each rule implements `IRule` and provides methods to check if it can execute (`CanExecute`) and to execute (`Execute`) the action.
+- `ActionContext` contains the necessary context for rule evaluation and action execution.
+- Events are raised based on rule execution results.
 
-**2. Game State and Events:**
+Now, you can instantiate your rules, evaluate them based on the action, and execute the appropriate actions based on rule evaluation. Here's a high-level example:
 
-- **`WorldState`:** This class represents the overall game world state, including the current location (`CurrentLocation`).
-- **`Location`:** This class represents a location within the game world, potentially containing a `Chest` property.
-- **`Chest`:** This class represents a chest object, with properties like `IsOpen` and `Contents` (a list of items).
-- **`ChestOpenedEvent`:** This event is triggered when a chest is opened, potentially containing the chest's contents for further processing.
-- **`MessageEvent`:** This event can be used to display messages to the player within the game UI.
+```csharp
+public class RuleEngine
+{
+    private readonly IEnumerable<IRule> _rules;
 
-**3. Taking Items from Chest:**
+    public RuleEngine(IEnumerable<IRule> rules)
+    {
+        _rules = rules;
+    }
 
-Once the chest is open, the player can use commands like "take axe [from chest]" to acquire items. Here's a possible approach:
+    public void ExecuteAction(ActionContext context)
+    {
+        foreach (var rule in _rules)
+        {
+            if (rule.CanExecute(context))
+            {
+                rule.Execute(context);
+                return; // Assuming only one rule can execute for a given action
+            }
+        }
+        // No rule executed, handle accordingly
+    }
+}
+```
 
-- Define a separate rule or action for handling item taking commands.
-- The rule can check if the chest is open in the current location (`WorldState.CurrentLocation.Chest.IsOpen`).
-- If open, it can search the chest's contents (`Contents`) for the specified item (e.g., "axe").
-- If the item is found, it can be removed from the chest's contents and added to the player's inventory (`CharacterState.Inventory`).
-- If the item is not found, a message can be displayed informing the player that the item is not in the chest.
-
-**Note:**
-
-- This is a simplified example, and you'll need to adapt it to your specific game design and data structures.
-- Consider error handling and edge cases (e.g., trying to take an item that isn't in the chest or the chest being closed).
+In your application code, you can create an instance of `RuleEngine` with the appropriate rules and then call `ExecuteAction` method to perform actions based on rule evaluation.

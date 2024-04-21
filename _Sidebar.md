@@ -14,6 +14,6 @@
 </details>
 
 <details>
-<Summary>Setup</Summary>
+<summary>Setup</summary>
 - [Resources](Setup-Resources)
 </details>

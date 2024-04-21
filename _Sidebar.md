@@ -3,6 +3,7 @@
 
 <details>
 <summary>Game Contepts and Notes</summary>
+
 - [Commands](Commands)
 - [Potions](Potions)
 - [Spells](Spells)
@@ -15,5 +16,6 @@
 </details>
 <details>
 <summary>Setup</summary>
+
 - [Resources](Setup-Resources)
 </details>

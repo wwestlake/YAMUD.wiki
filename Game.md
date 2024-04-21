@@ -7,7 +7,7 @@
 
 **Character Creation and Login:**
 
-1. **Welcome Message:** The client displays a text greeting from Aardwolf, potentially with information about the game world or rules.
+1. **Welcome Message:** The client displays a text greeting from YAMUD, potentially with information about the game world or rules.
 
 2. **Character Creation:** The client prompts the player to create a character. They choose a race (human, elf, etc.), class (fighter, mage, etc.), and name. Some MUDs might ask for a brief description.
 

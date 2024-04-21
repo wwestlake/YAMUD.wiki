@@ -1,4 +1,5 @@
 - [Home](Home)
+- [Game](Game)
 
 <details>
 <summary>Game Contepts and Notes</summary>
@@ -13,9 +14,3 @@
 - [Rules Engine](Rules-Engine)
 </details>
 
-- [Game](Game)
-
-<details>
-<summary>Setup</summary>
-- [Resources](Setup-Resources)
-</details>

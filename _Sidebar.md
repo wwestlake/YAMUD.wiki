@@ -13,4 +13,7 @@
 - [Game State](Game-State)
 - [Rules Engine](Rules-Engine)
 </details>
-
+<details>
+<summary>Setup</summary>
+- [Resources](Setup-Resources)
+</details>

@@ -4,9 +4,6 @@
 
 **The Setup:**
 
-1. **Finding a MUD:** The player has already chosen a MUD, perhaps a fantasy-themed one like "Aardwolf." They've downloaded a MUD client which acts as their interface.
-
-2. **Connecting and Character Creation:**  They launch the MUD client and connect to "Aardwolf" using the server address and port number provided by the MUD (often port 23 or 3000).
 
 **Character Creation and Login:**
 

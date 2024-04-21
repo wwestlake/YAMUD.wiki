@@ -1,7 +1,7 @@
 - [Home](Home)
 
 <details>
-<summary>Game Contepts and Notes</summary>
+<summary>Game-Contepts-and-Notes</summary>
 - [Commands](Commands)
 - [Potions](Potions)
 - [Spells](Spells)

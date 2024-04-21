@@ -1,6 +1,7 @@
 - [Home](Home)
 - [Game](Game)
 
+
 <details>
 <summary>Game Contepts and Notes</summary>
 - [Commands](Commands)

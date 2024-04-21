@@ -1,8 +1,7 @@
 - [Home](Home)
 
 <details>
-<summary>Notes</summary>
-
+<summary>Game Contepts and Notes</summary>
 - [Commands](Commands)
 - [Potions](Potions)
 - [Spells](Spells)
@@ -12,6 +11,9 @@
 - [Game Engine](Game-Engine)
 - [Game State](Game-State)
 - [Rules Engine](Rules-Engine)
-
 </details>
 
+<details>
+<Summary>Setup</Summary>
+- [Resources](Setup-Resources)
+</details>

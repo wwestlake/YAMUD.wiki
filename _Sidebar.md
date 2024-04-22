@@ -13,6 +13,7 @@
 - [Game State](Game-State)
 - [Rules Engine](Rules-Engine)
 - [Command Protocol](Command-Protocol)
+- [Identity and SignalR](Identity-and-SignalR)
 </details>
 <details>
 <summary>Setup</summary>

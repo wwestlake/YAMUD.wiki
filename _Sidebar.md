@@ -3,6 +3,7 @@
 <details>
 <summary>Game Contepts and Notes</summary>
 
+- [Dependencies](Libraries)
 - [Commands](Commands)
 - [Potions](Potions)
 - [Spells](Spells)

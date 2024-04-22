@@ -14,6 +14,7 @@
 - [Rules Engine](Rules-Engine)
 - [Command Protocol](Command-Protocol)
 - [Identity and SignalR](Identity-and-SignalR)
+- [Chat Channels](Chat-Channels)
 </details>
 <details>
 <summary>Setup</summary>

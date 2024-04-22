@@ -37,3 +37,90 @@ The system leverages SignalR for real-time communication. Clients send commands 
 
 * This document provides a high-level overview. Specific details regarding command object properties, command result data structure, and error handling can be documented further based on your implementation.
 
+### Example
+Here's an example C# code snippet on the server demonstrating command processing:
+
+```C#
+public class CommandHub : Hub
+{
+    private readonly IServiceProvider _serviceProvider;
+
+    public CommandHub(IServiceProvider serviceProvider)
+    {
+        _serviceProvider = serviceProvider;
+    }
+
+    public async Task ProcessCommands(IEnumerable<Command> commands)
+    {
+        var tasks = commands.Select(async command =>
+        {
+            var result = await ExecuteCommand(command);
+            return (command, result);
+        });
+
+        await Task.WhenAll(tasks);
+
+        // Send results back to specific clients
+        foreach (var (command, result) in tasks.Select(t => t.Result))
+        {
+            await Clients.Client(Context.ConnectionId).SendAsync("CommandResult", result);
+        }
+    }
+
+    private async Task<CommandResult> ExecuteCommand(Command command)
+    {
+        // Security checks and rules engine logic would go here
+        // This is a simplified example, replace with your actual logic
+        var securityPassed = await CheckSecurity(command);
+
+        if (!securityPassed)
+        {
+            return new CommandResult { Success = false, ErrorMessage = "Security check failed" };
+        }
+
+        // Assuming specific logic exists for each derived command type
+        var specificLogic = _serviceProvider.GetService(typeof(ICommandHandler<>)) as ICommandHandler<Command>;
+        if (specificLogic != null)
+        {
+            return await specificLogic.Handle(command);
+        }
+
+        return new CommandResult { Success = false, ErrorMessage = "Unsupported command type" };
+    }
+
+    // Placeholder method for security checks, replace with your implementation
+    private async Task<bool> CheckSecurity(Command command)
+    {
+        // Implement your security logic here
+        return true;
+    }
+}
+
+public interface ICommand
+{
+}
+
+public class CommandResult
+{
+    public bool Success { get; set; }
+    public string ErrorMessage { get; set; }
+    // Add other properties for specific data based on your implementation
+}
+
+public interface ICommandHandler<TCommand> where TCommand : Command
+{
+    Task<CommandResult> Handle(TCommand command);
+}
+```
+
+**Explanation:**
+
+* This code defines a `CommandHub` class that inherits from the SignalR `Hub` class.
+* The `ProcessCommands` method receives an `IEnumerable<Command>` and iterates through each command.
+* Each command is executed asynchronously using the `ExecuteCommand` method.
+* The `ExecuteCommand` method performs security checks (placeholder in this example) and uses the `IServiceProvider` to resolve an `ICommandHandler` if available for the specific command type.
+* The corresponding `ICommandHandler` (if found) handles the specific command logic and returns a `CommandResult`.
+* Finally, the `ProcessCommands` method sends the `CommandResult` objects back to the specific client who sent the corresponding command using SignalR.
+
+**Note:** This is a simplified example. You'll need to implement your specific security checks, rules engine logic, and concrete implementations of `ICommandHandler` for each supported command type.
+

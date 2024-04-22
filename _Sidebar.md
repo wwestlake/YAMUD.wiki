@@ -12,6 +12,7 @@
 - [Game Engine](Game-Engine)
 - [Game State](Game-State)
 - [Rules Engine](Rules-Engine)
+- [Command Protocol](Command-Protocol)
 </details>
 <details>
 <summary>Setup</summary>

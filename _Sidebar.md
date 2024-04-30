@@ -16,6 +16,7 @@
 - [Command Protocol](Command-Protocol)
 - [Identity and SignalR](Identity-and-SignalR)
 - [Chat Channels](Chat-Channels)
+- (Example Rooms](Example-Rooms)
 </details>
 <details>
 <summary>Setup</summary>

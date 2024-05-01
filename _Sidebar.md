@@ -17,6 +17,7 @@
 - [Identity and SignalR](Identity-and-SignalR)
 - [Chat Channels](Chat-Channels)
 - [Example Rooms](Example-Rooms)
+- [Game Combat](Game-Combat)
 </details>
 <details>
 <summary>Setup</summary>
